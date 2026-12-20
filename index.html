@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#1a0b12" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>A Pink Rose for Arti</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Fullscreen 3D Canvas -->
+  <div id="canvas-container" aria-label="Interactive 3D Pink Rose"></div>
+
+  <!-- Subtle Top Dedication -->
+  <header class="top-header">
+    <p class="eyebrow">Especially for</p>
+    <h1 class="dedication">Arti</h1>
+  </header>
+
+  <!-- Music Toggle Pill -->
+  <button
+    id="music-toggle-btn"
+    class="music-pill"
+    type="button"
+    aria-label="Play romantic music"
+    aria-pressed="false"
+  >
+    <span class="music-bars" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </span>
+    <span class="music-label" id="music-label">Music</span>
+  </button>
+  <audio id="bg-music" loop preload="auto" src="assets/music.mp3"></audio>
+
+  <!-- Floating Photo Card for Arti -->
+  <div class="floating-photo-wrap">
+    <button
+      id="photo-card-btn"
+      class="floating-photo-card"
+      type="button"
+      aria-label="Arti's photo card"
+    >
+      <div class="photo-frame">
+        <img
+          id="arti-photo"
+          src="assets/arti.jpg"
+          alt="Arti"
+          class="arti-photo-img"
+        />
+        <div id="photo-placeholder" class="photo-placeholder" hidden>
+          <span class="placeholder-icon" aria-hidden="true">&#10047;</span>
+          <span class="placeholder-text">Add Arti's<br />Photo</span>
+        </div>
+      </div>
+      <span class="photo-caption">Arti &#10084;</span>
+    </button>
+    <input type="file" id="photo-input" accept="image/*" hidden />
+  </div>
+
+  <!-- Touch / Drag Hint -->
+  <div class="hint-pill" id="hint-pill" aria-hidden="true">
+    <span>Drag to turn · Pinch to zoom</span>
+  </div>
+
+  <!-- Single Interactive Letter Trigger -->
+  <div class="letter-dock">
+    <button
+      id="open-letter-btn"
+      class="letter-trigger"
+      type="button"
+      aria-label="Open your letter, Arti"
+      aria-expanded="false"
+      aria-controls="letter-modal"
+    >
+      <span class="envelope-icon" aria-hidden="true">
+        <svg viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="4" width="60" height="40" rx="6" fill="url(#envGrad)" stroke="rgba(255,214,228,0.65)" stroke-width="2"/>
+          <path d="M4 7L32 27L60 7" stroke="rgba(255,224,235,0.85)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M4 41L23 23" stroke="rgba(255,214,228,0.45)" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M60 41L41 23" stroke="rgba(255,214,228,0.45)" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="32" cy="25" r="7" fill="#e14b7b" stroke="#ffd8e6" stroke-width="1.5"/>
+          <path d="M32 28.4C32 28.4 28.5 26 28.5 23.8C28.5 22.6 29.4 21.8 30.4 21.8C31.1 21.8 31.7 22.2 32 22.8C32.3 22.2 32.9 21.8 33.6 21.8C34.6 21.8 35.5 22.6 35.5 23.8C35.5 26 32 28.4 32 28.4Z" fill="#fff0f5"/>
+          <defs>
+            <linearGradient id="envGrad" x1="2" y1="4" x2="62" y2="44" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#4e1d33"/>
+              <stop offset="1" stop-color="#2c0f1d"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </span>
+      <span class="letter-trigger-text">
+        <span class="trigger-title">A Letter for Arti</span>
+        <span class="trigger-sub">Tap to open</span>
+      </span>
+    </button>
+  </div>
+
+  <!-- Letter Modal -->
+  <div id="letter-modal" class="letter-modal" role="dialog" aria-modal="true" aria-labelledby="letter-greeting" hidden>
+    <div class="letter-backdrop" id="letter-backdrop"></div>
+    <article class="letter-card" id="letter-card">
+      <button id="close-letter-btn" class="close-btn" type="button" aria-label="Close letter">
+        <span aria-hidden="true">&times;</span>
+      </button>
+
+      <div class="wax-seal-badge" aria-hidden="true">
+        <span>&#10084;</span>
+      </div>
+
+      <p class="letter-date">Forever &amp; Always</p>
+      <h2 id="letter-greeting" class="letter-greeting">Dearest Arti,</h2>
+
+      <div class="letter-body">
+        <p>
+          Just like this pink rose, you bring a quiet, effortless beauty into every single day.
+          Every petal holds a little thank-you for your warmth, your smile, and the gentle grace
+          with which you make the world feel softer and brighter.
+        </p>
+        <p>
+          No matter how busy or ordinary a day may seem, thinking of you turns it into something
+          worth remembering. This rose will never fade—just like how special you are to me.
+        </p>
+      </div>
+
+      <div class="letter-signoff">
+        <p class="signoff-line">With all my love,</p>
+        <p class="signoff-heart">Always yours &#10047;</p>
+      </div>
+
+      <button id="back-to-rose-btn" class="primary-pill-btn" type="button">
+        Back to your rose
+      </button>
+    </article>
+  </div>
+
+  <!-- Photo Lightbox Modal -->
+  <div id="photo-modal" class="letter-modal" role="dialog" aria-modal="true" aria-label="Arti's photo" hidden>
+    <div class="letter-backdrop" id="photo-backdrop"></div>
+    <article class="letter-card photo-modal-card">
+      <button id="close-photo-btn" class="close-btn" type="button" aria-label="Close photo">
+        <span aria-hidden="true">&times;</span>
+      </button>
+      <div class="photo-modal-frame">
+        <img id="arti-photo-large" src="assets/arti.jpg" alt="Arti" />
+      </div>
+      <p class="photo-modal-caption">My Dearest Arti &#10084;</p>
+      <button id="change-photo-btn" class="secondary-pill-btn" type="button">
+        Change photo
+      </button>
+    </article>
+  </div>
+
+  <!-- Three.js (UMD for universal compatibility on mobile, http, and local file) -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
